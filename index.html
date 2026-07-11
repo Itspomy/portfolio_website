@@ -3,6 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Personal Portfolio</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -99,6 +105,7 @@
                   href="https://github.com/lA12-coder/Beauty-House"
                   class="btn-secondary"
                   target="_blank"
+                  rel="noopener noreferrer"
                   >View Project</a
                 >
               </div>
@@ -123,7 +130,7 @@
                   <span>React.js</span>
                   <span>Tailwind CSS</span>
                 </div>
-                <a href="#" class="btn-secondary" target="_blank"
+                <a href="#" class="btn-secondary" target="_blank" rel="noopener noreferrer"
                   >View Project</a
                 >
               </div>
@@ -150,7 +157,7 @@
                   <span>Node.js</span>
                   <span>PostgreSQL</span>
                 </div>
-                <a href="#" class="btn-secondary" target="_blank"
+                <a href="#" class="btn-secondary" target="_blank" rel="noopener noreferrer"
                   >View Project</a
                 >
               </div>
