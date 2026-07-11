@@ -3,13 +3,35 @@ document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("contactForm");
   const toast = document.getElementById("form-toast");
 
+  // Nothing to wire up if the contact form is not on this page.
+  if (!form) {
+    return;
+  }
+  if (!toast) {
+    console.error("Contact form toast element (#form-toast) is missing.");
+  }
+
+  function setFieldError(fieldId, msg) {
+    const el = document.getElementById(fieldId);
+    if (!el) {
+      console.error(`Missing error element: #${fieldId}`);
+      return;
+    }
+    el.textContent = msg;
+  }
+
   function clearErrors() {
-    document.getElementById("error-name").textContent = "";
-    document.getElementById("error-email").textContent = "";
-    document.getElementById("error-message").textContent = "";
+    setFieldError("error-name", "");
+    setFieldError("error-email", "");
+    setFieldError("error-message", "");
   }
 
   function showToast(msg, success = true) {
+    if (!toast) {
+      // Surface the message even when the toast element is unavailable.
+      (success ? console.log : console.warn)(msg);
+      return;
+    }
     toast.textContent = msg;
     toast.style.color = success ? "#d1fae5" : "#ffdcdc";
     toast.style.opacity = "1";
@@ -23,24 +45,26 @@ document.addEventListener("DOMContentLoaded", function () {
     const email = document.getElementById("email");
     const message = document.getElementById("message");
 
+    if (!name || !email || !message) {
+      console.error("Contact form is missing one or more input fields.");
+      showToast("Something went wrong. Please try again later.", false);
+      return;
+    }
+
     let valid = true;
     if (!name.value.trim()) {
-      document.getElementById("error-name").textContent =
-        "Please enter your name.";
+      setFieldError("error-name", "Please enter your name.");
       valid = false;
     }
     if (!email.value.trim()) {
-      document.getElementById("error-email").textContent =
-        "Please enter your email.";
+      setFieldError("error-email", "Please enter your email.");
       valid = false;
     } else if (!/^\S+@\S+\.\S+$/.test(email.value)) {
-      document.getElementById("error-email").textContent =
-        "Please enter a valid email address.";
+      setFieldError("error-email", "Please enter a valid email address.");
       valid = false;
     }
     if (!message.value.trim()) {
-      document.getElementById("error-message").textContent =
-        "Please enter a message.";
+      setFieldError("error-message", "Please enter a message.");
       valid = false;
     }
 
@@ -49,17 +73,30 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    // Simulate submission (no backend) with a small animation
+    // Simulate submission (no backend) with a small animation.
     const submitBtn = form.querySelector("button[type=submit]");
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Sending...";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
+
     setTimeout(() => {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Send Message";
-      showToast(
-        `Thanks, ${name.value.trim()}! Your message has been received.`
-      );
-      form.reset();
+      try {
+        showToast(
+          `Thanks, ${name.value.trim()}! Your message has been received.`
+        );
+        form.reset();
+      } catch (err) {
+        // Do not swallow submission errors: log them and inform the user.
+        console.error("Failed to complete form submission:", err);
+        showToast("Something went wrong. Please try again later.", false);
+      } finally {
+        // Always restore the button so the form never gets stuck.
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Message";
+        }
+      }
     }, 900);
   });
 });
