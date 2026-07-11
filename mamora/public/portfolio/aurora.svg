@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Aurora Skincare Rebrand">
+  <defs>
+    <linearGradient id="gnpzhe5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <radialGradient id="rnpzhe5" cx="0.8" cy="0.15" r="0.9">
+      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#gnpzhe5)"/>
+  <rect width="1200" height="800" fill="url(#rnpzhe5)"/>
+  <g fill="#ffffff" opacity="0.08">
+    <circle cx="180" cy="640" r="224.00000000000003"/>
+    <circle cx="864" cy="224.00000000000003" r="144"/>
+  </g>
+  <text x="48" y="704" font-family="Poppins,Arial,sans-serif" font-size="22" letter-spacing="3" fill="#F59E0B" font-weight="700">BRANDING</text>
+  <text x="48" y="748" font-family="Poppins,Arial,sans-serif" font-size="55" fill="#ffffff" font-weight="700">Aurora Skincare Rebrand</text>
+</svg>
