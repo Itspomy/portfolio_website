@@ -30,7 +30,10 @@ A modern, responsive portfolio website showcasing personal information, projects
 portfoliowebsite/
 ├── index.html          # Main HTML file
 ├── styles.css          # CSS styles
-├── script.js           # JavaScript functionality
+├── js/
+│   ├── utils.js        # Shared DOM/render helpers
+│   ├── data.js         # Projects and skills content
+│   └── app.js          # Rendering + contact form logic
 ├── README.md           # This file
 └── assets/
     └── profile.jpg     # Profile image

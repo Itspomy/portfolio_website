@@ -10,6 +10,10 @@
   --accent: #7c3aed;
   --accent-2: #06b6d4;
   --success: #16a34a;
+  --card-border: 1px solid rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 8px 30px rgba(2, 6, 23, 0.6);
+  --shadow-media: 0 10px 30px rgba(2, 6, 23, 0.6);
+  --btn-gradient: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 
 * {
@@ -40,8 +44,8 @@ body {
   backdrop-filter: blur(8px);
   border-radius: 14px;
   padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  border: var(--card-border);
+  box-shadow: var(--shadow-card);
 }
 
 /* Header */
@@ -125,20 +129,25 @@ body {
   gap: 1rem;
 }
 
-.btn-primary {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+.btn-primary,
+.primary {
+  background: var(--btn-gradient);
   color: #fff;
   padding: 12px 24px;
   border-radius: 12px;
   border: none;
   cursor: pointer;
   font-weight: 700;
-  text-decoration: none;
-  display: inline-block;
   transition: transform 0.3s;
 }
 
-.btn-primary:hover {
+.btn-primary {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover,
+.primary:hover {
   transform: translateY(-3px);
 }
 
@@ -170,7 +179,7 @@ body {
   height: 300px;
   border-radius: 20px;
   object-fit: cover;
-  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+  box-shadow: var(--shadow-media);
 }
 
 /* Sections */
@@ -219,7 +228,7 @@ body {
   width: 100%;
   max-width: 400px;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+  box-shadow: var(--shadow-media);
 }
 
 /* Projects Section */
@@ -234,8 +243,8 @@ body {
   backdrop-filter: blur(8px);
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  border: var(--card-border);
+  box-shadow: var(--shadow-card);
   transition: transform 0.3s;
 }
 
@@ -294,12 +303,17 @@ body {
   font-size: 1.8rem;
 }
 
-.experience-item, .education-item {
-  margin-bottom: 2rem;
+.skill-item,
+.experience-item,
+.education-item {
   padding: 1.5rem;
   background: var(--card);
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: var(--card-border);
+}
+
+.experience-item, .education-item {
+  margin-bottom: 2rem;
 }
 
 .experience-item h4, .education-item h4 {
@@ -327,13 +341,6 @@ body {
   margin: 0 auto;
 }
 
-.skill-item {
-  background: var(--card);
-  padding: 1.5rem;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
 .skill-item h3 {
   color: #fff;
   margin-bottom: 1rem;
@@ -352,7 +359,7 @@ body {
 
 .skill-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: var(--btn-gradient);
   border-radius: 4px;
   transition: width 0.3s;
 }
@@ -406,21 +413,6 @@ textarea {
   align-items: center;
   gap: 1rem;
   margin-top: 1.5rem;
-}
-
-.primary {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  color: #fff;
-  padding: 12px 24px;
-  border-radius: 12px;
-  border: none;
-  cursor: pointer;
-  font-weight: 700;
-  transition: transform 0.3s;
-}
-
-.primary:hover {
-  transform: translateY(-3px);
 }
 
 .primary:focus {
