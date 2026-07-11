@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="40" viewBox="0 0 180 40" role="img" aria-label="Mamora logo">
+  <g>
+    <circle cx="20" cy="20" r="16" fill="#ffffff"/>
+    <circle cx="26" cy="14" r="6" fill="#ffffff"/>
+  </g>
+  <text x="46" y="20" dy="0.35em" font-family="Poppins,Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff">Mamora</text>
+</svg>
